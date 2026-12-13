@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Content Include="..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Content>
+      <None Update="appsettings.json">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </None>
+      <None Update="appsettings.Development.json">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <DependentUpon>appsettings.json</DependentUpon>
+      </None>
+      <None Update="appsettings.Production.json">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <DependentUpon>appsettings.json</DependentUpon>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+      <PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.16.0-beta.1" />
+      <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.16.0" />
+      <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.16.0" />
+      <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.16.0" />
+      <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.15.1" />
+        <PackageReference Include="CoreLabs.Cqrs" Version="1.1.1" />
+</ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Core.CPQ.Auth.Contract\Core.CPQ.Auth.Contract.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Auth.Application\Core.CPQ.Auth.Application.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Auth.Infrastructure\Core.CPQ.Auth.Infrastructure.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Company.Contract\Core.CPQ.Company.Contract.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Company\Core.CPQ.Company.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Company.Infrastructure\Core.CPQ.Company.Infrastructure.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Framework.Bus\Core.CPQ.Framework.Bus.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Framework\Core.CPQ.Framework.csproj" />
+      <ProjectReference Include="..\Core.CPQ.ProductConfigurator.Contract\Core.CPQ.ProductConfigurator.Contract.csproj" />
+      <ProjectReference Include="..\Core.CPQ.ProductConfigurator.Application\Core.CPQ.ProductConfigurator.Application.csproj" />
+      <ProjectReference Include="..\Core.CPQ.ProductConfigurator.Infrastructure\Core.CPQ.ProductConfigurator.Infrastructure.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Support.Infrastructure\Core.CPQ.Support.Infrastructure.csproj" />
+      <ProjectReference Include="..\Core.CPQ.OrganizationAccess.Contract\Core.CPQ.OrganizationAccess.Contract.csproj" />
+      <ProjectReference Include="..\Core.CPQ.OrganizationAccess.Application\Core.CPQ.OrganizationAccess.Application.csproj" />
+      <ProjectReference Include="..\Core.CPQ.OrganizationAccess.Infrastructure\Core.CPQ.OrganizationAccess.Infrastructure.csproj" />
+      <ProjectReference Include="..\Core.CPQ.WebPrices.Application\Core.CPQ.WebPrices.Application.csproj" />
+      <ProjectReference Include="..\Core.CPQ.WebPrices.Infrastructure\Core.CPQ.WebPrices.Infrastructure.csproj" />
+      <ProjectReference Include="..\Core.CPQ.WebPrices.Worker\Core.CPQ.WebPrices.Worker.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Consumers\" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <!-- Отключаем NU1701 только для NCalc -->
+        <NoWarn>$(NoWarn);NU1701</NoWarn>
+    </PropertyGroup>
+</Project>

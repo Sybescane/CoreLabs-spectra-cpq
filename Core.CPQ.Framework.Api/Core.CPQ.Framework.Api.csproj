@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.CPQ.Auth.Contract\Core.CPQ.Auth.Contract.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework.Results\Core.CPQ.Framework.Results.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework.Features\Core.CPQ.Framework.Features.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework\Core.CPQ.Framework.csproj" />
+    <ProjectReference Include="..\Core.CPQ.OrganizationAccess.Contract\Core.CPQ.OrganizationAccess.Contract.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.CPQ.Framework.Context\Core.CPQ.Framework.Context.csproj" />
+  </ItemGroup>
+
+</Project>

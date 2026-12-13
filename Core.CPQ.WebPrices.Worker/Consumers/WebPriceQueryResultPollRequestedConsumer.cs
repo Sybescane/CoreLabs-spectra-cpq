@@ -1,0 +1,24 @@
+using Core.CPQ.Framework.Bus.RabbitMq.Consumers;
+using CoreLabs.Cqrs;
+using Core.CPQ.WebPrices.Contract.Commands;
+using Core.CPQ.WebPrices.Contract.Messages;
+
+namespace Core.CPQ.WebPrices.Worker.Consumers;
+
+/// <summary>
+/// RabbitMQ consumer, который преобразует входящее сообщение WebPrices в CQRS-команду.
+/// </summary>
+internal sealed class WebPriceQueryResultPollRequestedConsumer(IDispatcher dispatcher)
+    : IRabbitMessageConsumer<WebPriceQueryResultPollRequested>
+{
+    /// <summary>
+    /// Обрабатывает входящее RabbitMQ-сообщение WebPrices.
+    /// </summary>
+    public async Task Consume(
+        WebPriceQueryResultPollRequested message,
+        RabbitConsumeContext context,
+        CancellationToken ct = default)
+    {
+        await dispatcher.Send(new PollWebPriceQueryResultCommand(message.QueryResultId), ct);
+    }
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Core.CPQ.Auth</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.CPQ.Auth.Contract\Core.CPQ.Auth.Contract.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Auth.Domain\Core.CPQ.Auth.Domain.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Company.Contract\Core.CPQ.Company.Contract.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework\Core.CPQ.Framework.csproj" />
+    <ProjectReference Include="..\Core.CPQ.OrganizationAccess.Contract\Core.CPQ.OrganizationAccess.Contract.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="11.0.0" />
+      <PackageReference Include="CoreLabs.Cqrs" Version="1.1.1" />
+</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.CPQ.Framework.Context\Core.CPQ.Framework.Context.csproj" />
+  </ItemGroup>
+
+</Project>

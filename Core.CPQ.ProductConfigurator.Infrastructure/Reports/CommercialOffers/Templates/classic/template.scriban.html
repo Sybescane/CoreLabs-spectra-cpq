@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Коммерческое предложение {{ OfferNumber }}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: #18212f;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            line-height: 1.45;
+            background: #ffffff;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #1f6f64;
+        }
+        .title { font-size: 28px; font-weight: 700; margin: 0 0 10px; }
+        .muted { color: #667085; }
+        .company { text-align: right; max-width: 320px; }
+        .section { margin-top: 26px; }
+        .section-title {
+            margin: 0 0 12px;
+            font-size: 16px;
+            color: #1f6f64;
+            text-transform: uppercase;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 8px 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            color: #ffffff;
+            background: #1f6f64;
+            font-weight: 700;
+            text-align: left;
+            padding: 9px 10px;
+        }
+        td {
+            border-bottom: 1px solid #d9dee8;
+            padding: 9px 10px;
+            vertical-align: top;
+        }
+        .number { text-align: right; white-space: nowrap; }
+        .total {
+            display: flex;
+            justify-content: flex-end;
+            align-items: baseline;
+            gap: 12px;
+            margin-top: 18px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .footer {
+            margin-top: 36px;
+            color: #667085;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div>
+        <h1 class="title">Коммерческое предложение</h1>
+        <div class="muted">Номер заказа: {{ OfferNumber }}</div>
+        <div class="muted">Дата: {{ CreatedAt }}</div>
+    </div>
+    <div class="company">
+        <strong>{{ Company.Name }}</strong><br>
+        {{ if Company.Inn }}ИНН: {{ Company.Inn }}<br>{{ end }}
+        {{ if Company.Address }}{{ Company.Address }}{{ end }}
+    </div>
+</header>
+
+<section class="section">
+    <h2 class="section-title">Заказ</h2>
+    <div class="info-grid">
+        <div class="muted">Форма</div><div>{{ Order.TemplateName }}</div>
+        <div class="muted">Статус</div><div>{{ Order.Status }}</div>
+        {{ for field in Order.Fields }}
+        <div class="muted">{{ field.Key }}</div><div>{{ field.Value }}</div>
+        {{ end }}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Состав предложения</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Позиция</th>
+            <th class="number">Кол-во</th>
+            <th class="number">Цена</th>
+            <th class="number">Сумма</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{ for product in Products }}
+        <tr>
+            <td>{{ product.Name }}</td>
+            <td class="number">{{ product.Quantity }}</td>
+            <td class="number">{{ product.UnitPrice }} {{ Currency }}</td>
+            <td class="number">{{ product.TotalPrice }} {{ Currency }}</td>
+        </tr>
+        {{ end }}
+        </tbody>
+    </table>
+    <div class="total">
+        <span>Итого</span>
+        <span>{{ TotalPrice }} {{ Currency }}</span>
+    </div>
+</section>
+
+<footer class="footer">
+    Документ сформирован в {{ SystemName }}.
+</footer>
+</body>
+</html>

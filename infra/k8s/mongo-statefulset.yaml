@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo
+  namespace: cpq-dev
+spec:
+  serviceName: mongo
+  replicas: 1
+  selector:
+    matchLabels: { app: mongo }
+  template:
+    metadata:
+      labels: { app: mongo }
+    spec:
+      containers:
+      - name: mongo
+        image: mongo:8
+        ports:
+        - containerPort: 27017
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom: { secretKeyRef: { name: mongo-auth, key: MONGO_INITDB_ROOT_USERNAME } }
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom: { secretKeyRef: { name: mongo-auth, key: MONGO_INITDB_ROOT_PASSWORD } }
+        volumeMounts:
+        - name: data
+          mountPath: /data/db
+        readinessProbe:
+          exec: { command: ["mongosh", "--quiet", "--eval", "db.adminCommand('ping')"] }
+          initialDelaySeconds: 10
+          periodSeconds: 10
+  volumeClaimTemplates: []
+  # PVC подключим вручную через volumeClaim, чтобы было проще
+  # (альтернатива Ч описать volumeClaimTemplates)
+  template:
+    metadata:
+      labels: { app: mongo }
+    spec:
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: mongo-pvc
+      containers:
+      - name: mongo
+        image: mongo:7
+        ports:
+        - containerPort: 27017
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom: { secretKeyRef: { name: mongo-auth, key: MONGO_INITDB_ROOT_USERNAME } }
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom: { secretKeyRef: { name: mongo-auth, key: MONGO_INITDB_ROOT_PASSWORD } }
+        volumeMounts:
+        - name: data
+          mountPath: /data/db
+        readinessProbe:
+          exec: { command: ["mongosh", "--quiet", "--eval", "db.adminCommand('ping')"] }
+          initialDelaySeconds: 10
+          periodSeconds: 10

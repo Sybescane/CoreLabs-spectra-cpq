@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: cpq-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: cpq-api:dev
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MONGO_USER
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
+            - name: MONGO_DB
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: MONGO_DB
+
+            - name: MongoSettings__ConnectionStrings__MongoDb
+              value: "mongodb://$(MONGO_USER):$(MONGO_PASS)@mongo:27017/$(MONGO_DB)?authSource=admin&authMechanism=SCRAM-SHA-256"
+
+            - name: MongoSettings__DatabaseName
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: MONGO_DB
+
+            - name: AdminMembership__FIO
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: ADMIN_FIO
+
+            - name: AdminMembership__Email
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: ADMIN_EMAIL
+
+            - name: AdminMembership__Password
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: ADMIN_PASS
+
+            - name: AdminMembership__NeedToCreateAdmin
+              valueFrom:
+                secretKeyRef:
+                  name: api-secret
+                  key: NEED_TO_CREATE_ADMIN
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"

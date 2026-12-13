@@ -1,0 +1,75 @@
+services:
+  core.cpq.api:
+    image: ${API_IMAGE:-corecpqapi:${TAG:-latest}}
+    container_name: cpq-api
+    build:
+      context: .
+      dockerfile: Core.CPQ.API.Host/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_HTTP_PORTS: ${ASPNETCORE_HTTP_PORTS:-8080}
+      ConnectionStrings__Postgres: ${POSTGRES_CONNECTION_STRING:?POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__CompanyPostgres: ${COMPANY_POSTGRES_CONNECTION_STRING:?COMPANY_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__SupportPostgres: ${SUPPORT_POSTGRES_CONNECTION_STRING:?SUPPORT_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__OrganizationAccessPostgres: ${ORGANIZATION_ACCESS_POSTGRES_CONNECTION_STRING:?ORGANIZATION_ACCESS_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__AuthPostgres: ${AUTH_POSTGRES_CONNECTION_STRING:?AUTH_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__ProductConfiguratorPostgres: ${PRODUCT_CONFIGURATOR_POSTGRES_CONNECTION_STRING:?PRODUCT_CONFIGURATOR_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__DocumentsPostgres: ${DOCUMENTS_POSTGRES_CONNECTION_STRING:?DOCUMENTS_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__WebPricesPostgres: ${WEB_PRICES_POSTGRES_CONNECTION_STRING:?WEB_PRICES_POSTGRES_CONNECTION_STRING is required}
+      Minio__Endpoint: ${MINIO_ENDPOINT:?MINIO_ENDPOINT is required}
+      Minio__PublicEndpoint: ${MINIO_PUBLIC_ENDPOINT:?MINIO_PUBLIC_ENDPOINT is required}
+      Minio__AccessKey: ${MINIO_ACCESS_KEY:?MINIO_ACCESS_KEY is required}
+      Minio__SecretKey: ${MINIO_SECRET_KEY:?MINIO_SECRET_KEY is required}
+      Minio__UseSSL: ${MINIO_USE_SSL:-false}
+      RabbitMq__HostName: ${RABBITMQ_HOST:?RABBITMQ_HOST is required}
+      RabbitMq__Port: ${RABBITMQ_PORT:-5672}
+      RabbitMq__UserName: ${RABBITMQ_USER:?RABBITMQ_USER is required}
+      RabbitMq__Password: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      RabbitMq__VirtualHost: ${RABBITMQ_VIRTUAL_HOST:-/}
+      YandexSearch__FolderId: ${YANDEX_SEARCH_FOLDER_ID:?YANDEX_SEARCH_FOLDER_ID is required}
+      YandexSearch__Auth: ${YANDEX_SEARCH_AUTH:?YANDEX_SEARCH_AUTH is required}
+      jwt__CustomerAudience: ${JWT_CUSTOMER_AUDIENCE:-cpq-customer-api}
+      jwt__AdminAudience: ${JWT_ADMIN_AUDIENCE:-cpq-admin-api}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    networks:
+      - cpq-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; grep -q 'HTTP/1.1 200' <&3"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  core.cpq.company.api:
+    image: ${COMPANY_API_IMAGE:-corecpqcompanyapi:${TAG:-latest}}
+    container_name: cpq-company-api
+    build:
+      context: .
+      dockerfile: Core.CPQ.Company.API.Host/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_HTTP_PORTS: ${ASPNETCORE_HTTP_PORTS:-8080}
+      ConnectionStrings__Postgres: ${POSTGRES_CONNECTION_STRING:?POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__CompanyPostgres: ${COMPANY_POSTGRES_CONNECTION_STRING:?COMPANY_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__OrganizationAccessPostgres: ${ORGANIZATION_ACCESS_POSTGRES_CONNECTION_STRING:?ORGANIZATION_ACCESS_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__AuthPostgres: ${AUTH_POSTGRES_CONNECTION_STRING:?AUTH_POSTGRES_CONNECTION_STRING is required}
+      jwt__CustomerAudience: ${JWT_CUSTOMER_AUDIENCE:-cpq-customer-api}
+      jwt__AdminAudience: ${JWT_ADMIN_AUDIENCE:-cpq-admin-api}
+    ports:
+      - "${COMPANY_API_PORT:-8082}:8080"
+    networks:
+      - cpq-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; grep -q 'HTTP/1.1 200' <&3"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  cpq-net:
+    name: cpq-net
+    external: true

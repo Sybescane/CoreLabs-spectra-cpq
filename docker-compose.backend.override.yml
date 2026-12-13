@@ -1,0 +1,4 @@
+services:
+  core.cpq.api:
+    healthcheck:
+      disable: true

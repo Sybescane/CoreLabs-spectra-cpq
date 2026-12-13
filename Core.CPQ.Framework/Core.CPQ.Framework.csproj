@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.CPQ.Auth.Contract\Core.CPQ.Auth.Contract.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework.EfCore\Core.CPQ.Framework.EfCore.csproj" />
+  </ItemGroup>
+    
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.17.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" PrivateAssets="all" />
+    <PackageReference Include="Minio" Version="6.0.5" />
+    <PackageReference Include="MongoDB.Driver" Version="3.7.1" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" PrivateAssets="all" />
+  </ItemGroup>
+    
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+    
+</Project>

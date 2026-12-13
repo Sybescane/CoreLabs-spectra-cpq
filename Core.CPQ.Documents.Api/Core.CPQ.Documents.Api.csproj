@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core.CPQ.Documents.Application\Core.CPQ.Documents.Application.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Documents.Contract\Core.CPQ.Documents.Contract.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework.Api\Core.CPQ.Framework.Api.csproj" />
+    <ProjectReference Include="..\Core.CPQ.Framework\Core.CPQ.Framework.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CoreLabs.Cqrs" Version="1.1.1" />
+  </ItemGroup>
+
+</Project>

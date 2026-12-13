@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Core.CPQ.Documents.Contract\Core.CPQ.Documents.Contract.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Documents.Domain\Core.CPQ.Documents.Domain.csproj" />
+      <ProjectReference Include="..\Core.CPQ.Framework\Core.CPQ.Framework.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <InternalsVisibleTo Include="Core.CPQ.Documents.Application.UnitTests" />
+      <InternalsVisibleTo Include="Core.CPQ.Documents.Infrastructure" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CoreLabs.Cqrs" Version="1.1.1" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Подробное КП {{ OfferNumber }}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: #151f2e;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
+            background: #ffffff;
+        }
+        .hero {
+            margin: -4mm -2mm 26px;
+            padding: 28px 30px;
+            color: #ffffff;
+            background: #264b6a;
+        }
+        .hero h1 { margin: 0 0 8px; font-size: 27px; }
+        .hero-meta { display: flex; justify-content: space-between; gap: 24px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .panel {
+            border: 1px solid #d7dde6;
+            padding: 16px;
+            min-height: 128px;
+        }
+        .panel h2 {
+            margin: 0 0 12px;
+            font-size: 15px;
+            color: #264b6a;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 10px;
+            margin-top: 7px;
+        }
+        .label { color: #667085; }
+        .section-title {
+            margin: 26px 0 12px;
+            font-size: 17px;
+            color: #264b6a;
+        }
+        .product {
+            break-inside: avoid;
+            border: 1px solid #d7dde6;
+            margin-bottom: 12px;
+        }
+        .product-head {
+            display: grid;
+            grid-template-columns: 1fr 80px 120px 130px;
+            gap: 12px;
+            padding: 12px 14px;
+            background: #f2f5f8;
+            font-weight: 700;
+        }
+        .product-fields {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 18px;
+            padding: 12px 14px;
+        }
+        .field { display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
+        .number { text-align: right; white-space: nowrap; }
+        .summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 2px solid #264b6a;
+            font-size: 21px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<section class="hero">
+    <h1>Коммерческое предложение</h1>
+    <div class="hero-meta">
+        <div>{{ Company.Name }}</div>
+        <div>Заказ {{ OfferNumber }} от {{ CreatedAt }}</div>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="panel">
+        <h2>Компания</h2>
+        <div>{{ Company.Name }}</div>
+        {{ if Company.Inn }}<div class="row"><div class="label">ИНН</div><div>{{ Company.Inn }}</div></div>{{ end }}
+        {{ if Company.Address }}<div class="row"><div class="label">Адрес</div><div>{{ Company.Address }}</div></div>{{ end }}
+    </div>
+    <div class="panel">
+        <h2>Заказ</h2>
+        <div class="row"><div class="label">Форма</div><div>{{ Order.TemplateName }}</div></div>
+        <div class="row"><div class="label">Статус</div><div>{{ Order.Status }}</div></div>
+        {{ for field in Order.Fields }}
+        <div class="row"><div class="label">{{ field.Key }}</div><div>{{ field.Value }}</div></div>
+        {{ end }}
+    </div>
+</section>
+
+<h2 class="section-title">Продукты и параметры</h2>
+{{ for product in Products }}
+<article class="product">
+    <div class="product-head">
+        <div>{{ product.Name }}</div>
+        <div class="number">{{ product.Quantity }}</div>
+        <div class="number">{{ product.UnitPrice }} {{ Currency }}</div>
+        <div class="number">{{ product.TotalPrice }} {{ Currency }}</div>
+    </div>
+    <div class="product-fields">
+        {{ for field in product.Fields }}
+        <div class="field"><div class="label">{{ field.Key }}</div><div>{{ field.Value }}</div></div>
+        {{ end }}
+    </div>
+</article>
+{{ end }}
+
+<div class="summary">Итого: {{ TotalPrice }} {{ Currency }}</div>
+</body>
+</html>

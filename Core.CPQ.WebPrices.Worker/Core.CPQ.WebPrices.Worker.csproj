@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Core.CPQ.Framework.Bus\Core.CPQ.Framework.Bus.csproj" />
+      <ProjectReference Include="..\Core.CPQ.WebPrices.Application\Core.CPQ.WebPrices.Application.csproj" />
+      <ProjectReference Include="..\Core.CPQ.WebPrices.Contract\Core.CPQ.WebPrices.Contract.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Quartz.Extensions.Hosting" Version="3.18.1" />
+        <PackageReference Include="CoreLabs.Cqrs" Version="1.1.1" />
+</ItemGroup>
+
+</Project>

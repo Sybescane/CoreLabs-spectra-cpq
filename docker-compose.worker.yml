@@ -1,0 +1,38 @@
+services:
+  core.cpq.worker.host:
+    image: ${WORKER_IMAGE:-corecpqworker:${TAG:-latest}}
+    container_name: cpq-worker
+    build:
+      context: .
+      dockerfile: Core.CPQ.Worker.Host/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      WORKER_METRICS_URL: ${WORKER_METRICS_URL:-http://0.0.0.0:8081}
+      ConnectionStrings__CompanyPostgres: ${COMPANY_POSTGRES_CONNECTION_STRING:?COMPANY_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__SupportPostgres: ${SUPPORT_POSTGRES_CONNECTION_STRING:?SUPPORT_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__OrganizationAccessPostgres: ${ORGANIZATION_ACCESS_POSTGRES_CONNECTION_STRING:?ORGANIZATION_ACCESS_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__AuthPostgres: ${AUTH_POSTGRES_CONNECTION_STRING:?AUTH_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__ProductConfiguratorPostgres: ${PRODUCT_CONFIGURATOR_POSTGRES_CONNECTION_STRING:?PRODUCT_CONFIGURATOR_POSTGRES_CONNECTION_STRING is required}
+      ConnectionStrings__WebPricesPostgres: ${WEB_PRICES_POSTGRES_CONNECTION_STRING:?WEB_PRICES_POSTGRES_CONNECTION_STRING is required}
+      Minio__Endpoint: ${MINIO_ENDPOINT:?MINIO_ENDPOINT is required}
+      Minio__PublicEndpoint: ${MINIO_PUBLIC_ENDPOINT:?MINIO_PUBLIC_ENDPOINT is required}
+      Minio__AccessKey: ${MINIO_ACCESS_KEY:?MINIO_ACCESS_KEY is required}
+      Minio__SecretKey: ${MINIO_SECRET_KEY:?MINIO_SECRET_KEY is required}
+      Minio__UseSSL: ${MINIO_USE_SSL:-false}
+      RabbitMq__HostName: ${RABBITMQ_HOST:?RABBITMQ_HOST is required}
+      RabbitMq__Port: ${RABBITMQ_PORT:-5672}
+      RabbitMq__UserName: ${RABBITMQ_USER:?RABBITMQ_USER is required}
+      RabbitMq__Password: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      RabbitMq__VirtualHost: ${RABBITMQ_VIRTUAL_HOST:-/}
+      YandexSearch__FolderId: ${YANDEX_SEARCH_FOLDER_ID:?YANDEX_SEARCH_FOLDER_ID is required}
+      YandexSearch__Auth: ${YANDEX_SEARCH_AUTH:?YANDEX_SEARCH_AUTH is required}
+    networks:
+      - cpq-net
+    ports:
+      - "${WORKER_METRICS_PORT:-8081}:8081"
+    restart: unless-stopped
+
+networks:
+  cpq-net:
+    name: cpq-net
+    external: true
