@@ -110,7 +110,7 @@ internal sealed class WebPriceJobRepository(WebPricesDbContext context) : IWebPr
         CancellationToken ct = default)
     {
         return context.WebPriceJobs
-            .FromSqlInterpolated($"""
+            .FromSql($"""
                 SELECT *
                 FROM web_price_jobs job
                 WHERE job."Status" IN ('Queued', 'Running')

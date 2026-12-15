@@ -32,6 +32,9 @@ internal static class OrderResponseMapper
             })
             .ToList();
 
+        var currentStatus = order.CurrentStatus
+            ?? throw new InvalidOperationException($"Order {order.Id} has no current status loaded");
+
         return new OrderInfoResponse
         {
             Id = order.Id,
@@ -41,12 +44,12 @@ internal static class OrderResponseMapper
             OrderData = forms,
             Status = new OrderStatusResponse
             {
-                Id = order.CurrentStatus.Id,
-                Name = order.CurrentStatus.Name,
-                Color = order.CurrentStatus.Color,
-                IsStarted = order.CurrentStatus.IsStarted,
-                IsFinal = order.CurrentStatus.IsFinal,
-                Transitions = order.CurrentStatus.AllowedTransitionIds.ToList()
+                Id = currentStatus.Id,
+                Name = currentStatus.Name,
+                Color = currentStatus.Color,
+                IsStarted = currentStatus.IsStarted,
+                IsFinal = currentStatus.IsFinal,
+                Transitions = currentStatus.AllowedTransitionIds.ToList()
             },
             Created = order.AuditInfo.CreatedAt,
             Updated = order.AuditInfo.UpdatedAt

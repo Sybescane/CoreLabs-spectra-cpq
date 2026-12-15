@@ -21,7 +21,7 @@ internal sealed class EfWebPricesOutboxPublisherRepository(WebPricesDbContext db
             return [];
 
         var messages = await dbContext.WebPriceOutboxMessages
-            .FromSqlInterpolated($"""
+            .FromSql($"""
                 SELECT *
                 FROM web_price_outbox_messages
                 WHERE "PublishedAt" IS NULL

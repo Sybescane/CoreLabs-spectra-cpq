@@ -4,15 +4,13 @@ using Core.CPQ.ProductConfigurator.Application.Persistence;
 using Core.CPQ.ProductConfigurator.Application.Persistence.Repositories;
 using Core.CPQ.ProductConfigurator.Contract.Commands.OrderTemplateForms;
 using Core.CPQ.ProductConfigurator.Domain.Fields;
-using Microsoft.Extensions.Logging;
 
 namespace Core.CPQ.ProductConfigurator.Application.Handlers.OrderTemplateForms;
 
 internal sealed class DeleteOrderTemplateFormCommandHandler(
     IOrderTemplateRepository templateRepository,
     IFieldValueRepository fieldValueRepository,
-    IProductConfiguratorUnitOfWork unitOfWork,
-    ILogger<DeleteOrderTemplateFormCommandHandler> logger)
+    IProductConfiguratorUnitOfWork unitOfWork)
     : ICommandHandler<DeleteOrderTemplateFormCommand>
 {
     public async Task Handle(

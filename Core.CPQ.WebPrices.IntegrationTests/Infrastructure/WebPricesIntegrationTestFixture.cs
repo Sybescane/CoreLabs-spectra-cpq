@@ -6,8 +6,7 @@ namespace Core.CPQ.WebPrices.IntegrationTests.Infrastructure;
 
 public sealed class WebPricesIntegrationTestFixture : IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder()
-        .WithImage("postgres:16-alpine")
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:16-alpine")
         .WithDatabase("web_prices_tests")
         .WithUsername("postgres")
         .WithPassword("postgres")

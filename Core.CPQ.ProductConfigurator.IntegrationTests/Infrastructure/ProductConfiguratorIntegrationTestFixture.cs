@@ -14,8 +14,7 @@ namespace Core.CPQ.ProductConfigurator.IntegrationTests.Infrastructure;
 
 public sealed class ProductConfiguratorIntegrationTestFixture : IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder()
-        .WithImage("postgres:16-alpine")
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:16-alpine")
         .WithDatabase("product_configurator_tests")
         .WithUsername("postgres")
         .WithPassword("postgres")

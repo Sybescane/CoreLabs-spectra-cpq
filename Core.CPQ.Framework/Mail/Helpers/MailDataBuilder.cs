@@ -1,4 +1,4 @@
-﻿using Core.CPQ.Framework.Mail.Models;
+using Core.CPQ.Framework.Mail.Models;
 
 namespace Core.CPQ.Framework.Mail.Helpers;
 
@@ -56,6 +56,13 @@ public class MailDataBuilder
     public MailDataBuilder WithDisplayName(string displayName)
     {
         _displayName = displayName;
+        return this;
+    }
+
+    public MailDataBuilder WithReplyTo(string replyTo, string? replyToName = null)
+    {
+        _replyTo = replyTo;
+        _replyToName = replyToName;
         return this;
     }
 

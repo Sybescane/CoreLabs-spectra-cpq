@@ -7,7 +7,7 @@ public class SupportRequest
     public Guid Id { get; private set; }
     public Guid MembershipId { get; private set; }
     public Guid CompanyId { get; private set; }
-    public string Comment { get; private set; }
+    public string Comment { get; private set; } = null!;
     public bool IsContactAllowed { get; private set; }
     public DateTime CreatedAt { get; private set; }
 

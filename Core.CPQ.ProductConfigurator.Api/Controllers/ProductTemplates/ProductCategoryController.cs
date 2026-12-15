@@ -89,7 +89,7 @@ public class ProductCategoryController(
         {
             return BadRequest(ex.Message);
         }
-        catch (DbUpdateException ex)
+        catch (DbUpdateException)
         {
             return Conflict(new
             {

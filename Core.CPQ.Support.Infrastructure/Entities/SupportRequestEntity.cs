@@ -4,8 +4,6 @@ namespace Core.CPQ.Support.Infrastructure.Entities;
 
 internal class SupportRequestEntity : CompanyEntity
 {
-    public Guid Id { get; set; }
-
     public Guid MembershipId { get; set; }
 
     public string Comment { get; set; } = null!;

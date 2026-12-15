@@ -61,8 +61,6 @@ internal class RoleService(
     /// </summary>
     public async Task<RoleResponse> GetRoleByIdAsync(CompanyContext company, Guid roleId)
     {
-        ArgumentNullException.ThrowIfNull(roleId, nameof(roleId));
-
         var companyId = company.CompanyId;
 
         var role = await roleRepository.GetByIdAndCompanyIdAsync(roleId, companyId);
@@ -135,7 +133,6 @@ internal class RoleService(
     /// </summary>
     public async Task UpdateRoleInfoAsync(CompanyContext company, Guid roleId, UpdateRoleRequest request)
     {
-        ArgumentNullException.ThrowIfNull(roleId, nameof(roleId));
         var companyId = company.CompanyId;
 
         ArgumentException.ThrowIfNullOrEmpty(request.Name, request.Name);
@@ -169,7 +166,6 @@ internal class RoleService(
     /// </summary>
     public async Task DeleteRoleAsync(CompanyContext company, Guid roleId)
     {
-        ArgumentNullException.ThrowIfNull(roleId, nameof(roleId));
         var companyId = company.CompanyId;
 
         var role = await roleRepository.GetByIdAndCompanyIdAsync(roleId, companyId);
@@ -194,7 +190,6 @@ internal class RoleService(
     /// </summary>
     public async Task<int> GetUsersCountByRoleAsync(CompanyContext company, Guid roleId)
     {
-        ArgumentNullException.ThrowIfNull(roleId, nameof(roleId));
         var companyId = company.CompanyId;
 
         var role = await roleRepository.GetByIdAndCompanyIdAsync(roleId, companyId);
