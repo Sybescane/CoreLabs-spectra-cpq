@@ -1,4 +1,4 @@
-﻿using Core.CPQ.Framework.Mail.Config;
+using Core.CPQ.Framework.Mail.Config;
 using Core.CPQ.Framework.Mail.Contracts;
 using Core.CPQ.Framework.Mail.Exceptions;
 using Core.CPQ.Framework.Mail.Models;
@@ -41,7 +41,7 @@ public class MailService : IMailService
         {
             client = await _smtpClientFactory.CreateConnectedClientAsync(ct);
             var message = CreateMimeMessage(mailData);
-            await client.SendAsync(message, ct);
+            await client.SendAsync(new MailKit.SendRequest(message), ct);
 
             _logger.LogInformation("Email sent successfully to {To}", string.Join(", ", mailData.To));
         }
