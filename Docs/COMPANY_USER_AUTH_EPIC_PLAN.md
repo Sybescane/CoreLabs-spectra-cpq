@@ -800,7 +800,7 @@ Public auth routes:
 - `WebPricesFeatureGuard` больше не пропускает superadmin actor мимо проверки фичи компании.
 - `docker-compose.api.yml` получил сервис `core.cpq.company.api`.
 - `.gitlab-ci.yml` собирает и пушит `COMPANY_API_IMAGE`.
-- `Core.CPQ.sln` получил project `Core.CPQ.Company.API.Host`.
+- `Core.CPQ.slnx` получил project `Core.CPQ.Company.API.Host`.
 
 Проверка:
 
@@ -809,7 +809,7 @@ Public auth routes:
 - `dotnet test Core.CPQ.Company.UnitTests/Core.CPQ.Company.UnitTests.csproj` - успешно.
 - `dotnet test Core.CPQ.OrganizationAccess.Api.UnitTests/Core.CPQ.OrganizationAccess.Api.UnitTests.csproj` - успешно.
 - `dotnet test Core.CPQ.WebPrices.Application.UnitTests/Core.CPQ.WebPrices.Application.UnitTests.csproj --filter WebPricesFeatureGuardTests` - успешно.
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 
 Дополнение от 2026-07-31:
 
@@ -827,7 +827,7 @@ Public auth routes:
 
 Проверка дополнения:
 
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 - `dotnet test Core.CPQ.Auth.Application.UnitTests/Core.CPQ.Auth.Application.UnitTests.csproj --no-restore` - успешно после `dotnet restore ... --ignore-failed-sources`, потому что приватный NuGet feed вернул `403`.
 - `dotnet test Core.CPQ.Company.UnitTests/Core.CPQ.Company.UnitTests.csproj` - успешно.
 - `npm run typecheck` во frontend - успешно.
@@ -905,7 +905,7 @@ Public auth routes:
 - `dotnet build Core.CPQ.Auth.Infrastructure/Core.CPQ.Auth.Infrastructure.csproj --no-restore` - успешно.
 - `dotnet build Core.CPQ.OrganizationAccess.Infrastructure/Core.CPQ.OrganizationAccess.Infrastructure.csproj --no-restore` - успешно.
 - `dotnet build Core.CPQ.Auth.Application/Core.CPQ.Auth.Application.csproj --no-restore` - успешно.
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 
 ### Этап 5. Перенос invitation flow
 
@@ -974,7 +974,7 @@ Public auth routes:
 - `dotnet build Core.CPQ.Auth.Application/Core.CPQ.Auth.Application.csproj --no-restore` - успешно.
 - `dotnet build Core.CPQ.OrganizationAccess.Application/Core.CPQ.OrganizationAccess.Application.csproj --no-restore` - успешно.
 - `dotnet build Core.CPQ.Auth.Infrastructure/Core.CPQ.Auth.Infrastructure.csproj --no-restore` - успешно.
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 
 ### Этап 6. Перенос login и token flow
 
@@ -1046,7 +1046,7 @@ Public auth routes:
 
 Проверка:
 
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 - `dotnet test Core.CPQ.Auth.Application.UnitTests/Core.CPQ.Auth.Application.UnitTests.csproj --no-restore` - успешно.
 - `dotnet test Core.CPQ.OrganizationAccess.Api.UnitTests/Core.CPQ.OrganizationAccess.Api.UnitTests.csproj --no-restore` - успешно.
 - `dotnet test Core.CPQ.Company.UnitTests/Core.CPQ.Company.UnitTests.csproj --no-restore` - успешно.
@@ -1127,7 +1127,7 @@ Public auth routes:
 Проверка:
 
 - `dotnet build Core.CPQ.OrganizationAccess.Application/Core.CPQ.OrganizationAccess.Application.csproj --no-restore` - успешно.
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 - `dotnet test Core.CPQ.OrganizationAccess.Api.UnitTests/Core.CPQ.OrganizationAccess.Api.UnitTests.csproj --no-restore` - успешно.
 - `dotnet test Core.CPQ.Auth.Application.UnitTests/Core.CPQ.Auth.Application.UnitTests.csproj --no-restore` - успешно.
 - `dotnet test Core.CPQ.Company.UnitTests/Core.CPQ.Company.UnitTests.csproj --no-restore` - успешно.
@@ -1331,7 +1331,7 @@ Public auth routes:
 
 Проверка третьего прохода cleanup:
 
-- `dotnet build Core.CPQ.sln --no-restore` - успешно.
+- `dotnet build Core.CPQ.slnx --no-restore` - успешно.
 - `dotnet test Core.CPQ.OrganizationAccess.Api.UnitTests/Core.CPQ.OrganizationAccess.Api.UnitTests.csproj --no-restore` - успешно.
 - `dotnet test Core.CPQ.Auth.Application.UnitTests/Core.CPQ.Auth.Application.UnitTests.csproj --no-restore` - успешно.
 - `dotnet test Core.CPQ.WebPrices.Application.UnitTests/Core.CPQ.WebPrices.Application.UnitTests.csproj --no-restore` - успешно.

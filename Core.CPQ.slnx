@@ -1,0 +1,129 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Docs/">
+    <File Path="BUGS.md" />
+    <File Path="Docs/COMPANY_USER_AUTH_EPIC_PLAN.md" />
+    <File Path="ERRORS.md" />
+    <File Path="README.md" />
+    <File Path="RELIABILITY_BACKLOG.md" />
+  </Folder>
+  <Folder Name="/Docs/WebPrices/">
+    <File Path="Docs/WebPrices/ARCHITECTURE.md" />
+    <File Path="Docs/WebPrices/ASYNC_WEB_PRICE_SEARCH.md" />
+    <File Path="Docs/WebPrices/BUSINESS_RULES.md" />
+    <File Path="Docs/WebPrices/DATABASE_SCHEMA.md" />
+    <File Path="Docs/WebPrices/MESSAGE_PIPELINE_MIGRATION_PLAN.md" />
+    <File Path="Docs/WebPrices/README.md" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitlab-ci.yml" />
+    <File Path="docker-compose.api.yml" />
+    <File Path="docker-compose.infra.yml" />
+    <File Path="docker-compose.prod.yml" />
+    <File Path="docker-compose.worker.yml" />
+    <File Path="infra/grafana/dashboards/cpq-cqrs.json" />
+    <File Path="infra/grafana/dashboards/cpq-webprices.json" />
+    <File Path="infra/grafana/provisioning/dashboards/cpq.yml" />
+    <File Path="infra/grafana/provisioning/datasources/victoria-metrics.yml" />
+    <File Path="infra/victoria-metrics/prometheus.yml" />
+  </Folder>
+  <Folder Name="/Solution Items/.helm/">
+    <File Path="api-deployment.yaml" />
+    <File Path="api-secret.yaml" />
+    <File Path="api-service.yaml" />
+    <File Path="mongo-pvc.yaml" />
+    <File Path="mongo-secret.yaml" />
+    <File Path="mongo-service.yaml" />
+    <File Path="mongo-statefulset.yaml" />
+    <File Path="namespace.yaml" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/1 - Framework/">
+    <Project Path="Core.CPQ.Framework.Api/Core.CPQ.Framework.Api.csproj" />
+    <Project Path="Core.CPQ.Framework.Bus/Core.CPQ.Framework.Bus.csproj" />
+    <Project Path="Core.CPQ.Framework.Context/Core.CPQ.Framework.Context.csproj" />
+    <Project Path="Core.CPQ.Framework.EfCore/Core.CPQ.Framework.EfCore.csproj" />
+    <Project Path="Core.CPQ.Framework.Features/Core.CPQ.Framework.Features.csproj" />
+    <Project Path="Core.CPQ.Framework.Results/Core.CPQ.Framework.Results.csproj" />
+    <Project Path="Core.CPQ.Framework/Core.CPQ.Framework.csproj" />
+  </Folder>
+  <Folder Name="/src/1 - Framework/Tests/">
+    <Project Path="Core.CPQ.Framework.Bus.UnitTests/Core.CPQ.Framework.Bus.UnitTests.csproj" />
+    <Project Path="Core.CPQ.Framework.Features.UnitTests/Core.CPQ.Framework.Features.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/" />
+  <Folder Name="/src/2 - Logic/Auth/">
+    <Project Path="Core.CPQ.Auth.Api/Core.CPQ.Auth.Api.csproj" />
+    <Project Path="Core.CPQ.Auth.Application/Core.CPQ.Auth.Application.csproj" />
+    <Project Path="Core.CPQ.Auth.Contract/Core.CPQ.Auth.Contract.csproj" />
+    <Project Path="Core.CPQ.Auth.Domain/Core.CPQ.Auth.Domain.csproj" />
+    <Project Path="Core.CPQ.Auth.Infrastructure/Core.CPQ.Auth.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/Company/">
+    <Project Path="Core.CPQ.Company.Contract/Core.CPQ.Company.Contract.csproj" />
+    <Project Path="Core.CPQ.Company.Domain/Core.CPQ.Company.Domain.csproj" />
+    <Project Path="Core.CPQ.Company.Infrastructure/Core.CPQ.Company.Infrastructure.csproj" />
+    <Project Path="Core.CPQ.Company.UnitTests/Core.CPQ.Company.UnitTests.csproj" />
+    <Project Path="Core.CPQ.Company/Core.CPQ.Company.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/Documents/">
+    <Project Path="Core.CPQ.Documents.Api/Core.CPQ.Documents.Api.csproj" />
+    <Project Path="Core.CPQ.Documents.Application/Core.CPQ.Documents.Application.csproj" />
+    <Project Path="Core.CPQ.Documents.Contract/Core.CPQ.Documents.Contract.csproj" />
+    <Project Path="Core.CPQ.Documents.Domain/Core.CPQ.Documents.Domain.csproj" />
+    <Project Path="Core.CPQ.Documents.Infrastructure/Core.CPQ.Documents.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/Documents/tests/">
+    <Project Path="Core.CPQ.Documents.Infrastructure.UnitTests/Core.CPQ.Documents.Infrastructure.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/OrganizationAccess/">
+    <Project Path="Core.CPQ.OrganizationAccess.Api.UnitTests/Core.CPQ.OrganizationAccess.Api.UnitTests.csproj" />
+    <Project Path="Core.CPQ.OrganizationAccess.Api/Core.CPQ.OrganizationAccess.Api.csproj" />
+    <Project Path="Core.CPQ.OrganizationAccess.Application/Core.CPQ.OrganizationAccess.Application.csproj" />
+    <Project Path="Core.CPQ.OrganizationAccess.Contract/Core.CPQ.OrganizationAccess.Contract.csproj" />
+    <Project Path="Core.CPQ.OrganizationAccess.Domain/Core.CPQ.OrganizationAccess.Domain.csproj" />
+    <Project Path="Core.CPQ.OrganizationAccess.Infrastructure/Core.CPQ.OrganizationAccess.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/ProductConfigurator/">
+    <Project Path="Core.CPQ.ProductConfigurator.Api/Core.CPQ.ProductConfigurator.Api.csproj" />
+    <Project Path="Core.CPQ.ProductConfigurator.Application/Core.CPQ.ProductConfigurator.Application.csproj" />
+    <Project Path="Core.CPQ.ProductConfigurator.Contract/Core.CPQ.ProductConfigurator.Contract.csproj" />
+    <Project Path="Core.CPQ.ProductConfigurator.Domain/Core.CPQ.ProductConfigurator.Domain.csproj" />
+    <Project Path="Core.CPQ.ProductConfigurator.Infrastructure/Core.CPQ.ProductConfigurator.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/ProductConfigurator/Tests/">
+    <Project Path="Core.CPQ.ProductConfigurator.Application.UnitTests/Core.CPQ.ProductConfigurator.Application.UnitTests.csproj" />
+    <Project Path="Core.CPQ.ProductConfigurator.Domain.UnitTests/Core.CPQ.ProductConfigurator.Domain.UnitTests.csproj" />
+    <Project Path="Core.CPQ.ProductConfigurator.IntegrationTests/Core.CPQ.ProductConfigurator.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/Support/">
+    <Project Path="Core.CPQ.Support.Api/Core.CPQ.Support.Api.csproj" />
+    <Project Path="Core.CPQ.Support.Application/Core.CPQ.Support.Application.csproj" />
+    <Project Path="Core.CPQ.Support.Contract/Core.CPQ.Support.Contract.csproj" />
+    <Project Path="Core.CPQ.Support.Domain/Core.CPQ.Support.Domain.csproj" />
+    <Project Path="Core.CPQ.Support.Infrastructure/Core.CPQ.Support.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/WebPrices/">
+    <Project Path="Core.CPQ.WebPrices.Api/Core.CPQ.WebPrices.Api.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Application/Core.CPQ.WebPrices.Application.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Contract/Core.CPQ.WebPrices.Contract.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Domain/Core.CPQ.WebPrices.Domain.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Infrastructure/Core.CPQ.WebPrices.Infrastructure.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Worker/Core.CPQ.WebPrices.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/2 - Logic/WebPrices/Tests/">
+    <Project Path="Core.CPQ.WebPrices.Application.UnitTests/Core.CPQ.WebPrices.Application.UnitTests.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Domain.UnitTests/Core.CPQ.WebPrices.Domain.UnitTests.csproj" />
+    <Project Path="Core.CPQ.WebPrices.Infrastructure.UnitTests/Core.CPQ.WebPrices.Infrastructure.UnitTests.csproj" />
+    <Project Path="Core.CPQ.WebPrices.IntegrationTests/Core.CPQ.WebPrices.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/src/3 - Presentation/">
+    <Project Path="Core.CPQ.API.Host/Core.CPQ.API.Host.csproj" />
+    <Project Path="Core.CPQ.Company.API.Host/Core.CPQ.Company.API.Host.csproj" />
+    <Project Path="Core.CPQ.Worker.Host/Core.CPQ.Worker.Host.csproj" />
+  </Folder>
+</Solution>
