@@ -26,6 +26,8 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
 
     private readonly RabbitConsumerOptions _options = registration.Options;
     private readonly SemaphoreSlim _concurrency = new(Math.Max(1, registration.Options.MaxConcurrency));
+    private readonly KeyValuePair<string, object?>[] _tags =
+        RabbitMqDiagnostics.Tags(registration.Options.QueueName, typeof(TMessage), typeof(TConsumer));
     private IChannel? _channel;
     private string? _consumerTag;
 
@@ -106,28 +108,42 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
     {
         var channel = _channel ?? throw new InvalidOperationException("RabbitMQ channel is not initialized.");
         var attempt = GetAttempt(ea.BasicProperties.Headers);
-        var messageId = GetMessageId(ea.BasicProperties.MessageId, ea.Body.Span);
-        var correlationId = GetCorrelationId(ea.BasicProperties.CorrelationId, ea.Body.Span);
-        var tags = RabbitMqDiagnostics.Tags(_options.QueueName, typeof(TMessage), typeof(TConsumer));
+        var headerMessageId = Guid.TryParse(ea.BasicProperties.MessageId, out var parsedMessageId)
+            ? parsedMessageId
+            : (Guid?)null;
+        var headerCorrelationId = Guid.TryParse(ea.BasicProperties.CorrelationId, out var parsedCorrelationId)
+            ? parsedCorrelationId
+            : (Guid?)null;
         var startedAt = TimeProvider.System.GetTimestamp();
 
         TMessage message;
+        Exception? deserializationError = null;
         try
         {
             message = Deserialize(ea.Body.Span);
-            RabbitMqDiagnostics.Consumed.Add(1, tags);
+            RabbitMqDiagnostics.Consumed.Add(1, _tags);
         }
         catch (Exception ex)
         {
-            RabbitMqDiagnostics.DeserializationFailed.Add(1, tags);
+            message = default!;
+            deserializationError = ex;
+        }
+
+        var bodyMessage = message is RabbitMqMessage rabbitMessage ? rabbitMessage : null;
+        var messageId = headerMessageId ?? bodyMessage?.MessageId ?? Guid.NewGuid();
+        var correlationId = headerCorrelationId ?? bodyMessage?.CorrelationId;
+
+        if (deserializationError is not null)
+        {
+            RabbitMqDiagnostics.DeserializationFailed.Add(1, _tags);
             logger.LogError(
-                ex,
+                deserializationError,
                 "RabbitMQ message deserialization failed. Queue={Queue}, MessageType={MessageType}, MessageId={MessageId}",
                 _options.QueueName,
                 typeof(TMessage).Name,
                 messageId);
 
-            await PublishToDeadLetterAsync(channel, ea, messageId, attempt, ex, stoppingToken);
+            await PublishToDeadLetterAsync(channel, ea, messageId, attempt, deserializationError, stoppingToken);
             await channel.BasicAckAsync(ea.DeliveryTag, false, stoppingToken);
             return;
         }
@@ -158,10 +174,10 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
             await consumer.Consume(message, context, stoppingToken);
 
             await channel.BasicAckAsync(ea.DeliveryTag, false, stoppingToken);
-            RabbitMqDiagnostics.Succeeded.Add(1, tags);
+            RabbitMqDiagnostics.Succeeded.Add(1, _tags);
             RabbitMqDiagnostics.ProcessingDuration.Record(
                 TimeProvider.System.GetElapsedTime(startedAt).TotalMilliseconds,
-                tags);
+                _tags);
 
             logger.LogDebug(
                 "RabbitMQ message consumed. Consumer={ConsumerType}, Queue={Queue}, MessageId={MessageId}, Attempt={Attempt}",
@@ -176,10 +192,10 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
         }
         catch (Exception ex)
         {
-            RabbitMqDiagnostics.Failed.Add(1, tags);
+            RabbitMqDiagnostics.Failed.Add(1, _tags);
             RabbitMqDiagnostics.ProcessingDuration.Record(
                 TimeProvider.System.GetElapsedTime(startedAt).TotalMilliseconds,
-                tags);
+                _tags);
             await HandleProcessingErrorAsync(channel, ea, messageId, attempt, ex, stoppingToken);
         }
     }
@@ -199,9 +215,7 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
             {
                 await PublishToDeadLetterAsync(channel, ea, messageId, attempt, ex, ct);
                 await channel.BasicAckAsync(ea.DeliveryTag, false, ct);
-                RabbitMqDiagnostics.DeadLettered.Add(
-                    1,
-                    RabbitMqDiagnostics.Tags(_options.QueueName, typeof(TMessage), typeof(TConsumer)));
+                RabbitMqDiagnostics.DeadLettered.Add(1, _tags);
 
                 logger.LogError(
                     ex,
@@ -216,9 +230,7 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
 
             await PublishToRetryAsync(channel, ea, messageId, attempt + 1, ex, ct);
             await channel.BasicAckAsync(ea.DeliveryTag, false, ct);
-            RabbitMqDiagnostics.Retried.Add(
-                1,
-                RabbitMqDiagnostics.Tags(_options.QueueName, typeof(TMessage), typeof(TConsumer)));
+            RabbitMqDiagnostics.Retried.Add(1, _tags);
 
             logger.LogWarning(
                 ex,
@@ -360,51 +372,7 @@ internal sealed class RabbitMessageConsumerHostedService<TMessage, TConsumer>(
 
     private static TMessage Deserialize(ReadOnlySpan<byte> body)
     {
-        return JsonSerializer.Deserialize<TMessage>(
-            Encoding.UTF8.GetString(body),
-            JsonOptions)!;
-    }
-
-    private static Guid GetMessageId(string? messageId, ReadOnlySpan<byte> body)
-    {
-        if (Guid.TryParse(messageId, out var parsedMessageId))
-            return parsedMessageId;
-
-        try
-        {
-            var message = JsonSerializer.Deserialize<TMessage>(
-                Encoding.UTF8.GetString(body),
-                JsonOptions);
-            if (message is RabbitMqMessage rabbitMessage)
-                return rabbitMessage.MessageId;
-        }
-        catch
-        {
-            // Deserialization errors are handled by the caller; this fallback is only for logging context.
-        }
-
-        return Guid.NewGuid();
-    }
-
-    private static Guid? GetCorrelationId(string? correlationId, ReadOnlySpan<byte> body)
-    {
-        if (Guid.TryParse(correlationId, out var parsedCorrelationId))
-            return parsedCorrelationId;
-
-        try
-        {
-            var message = JsonSerializer.Deserialize<TMessage>(
-                Encoding.UTF8.GetString(body),
-                JsonOptions);
-            if (message is RabbitMqMessage rabbitMessage)
-                return rabbitMessage.CorrelationId;
-        }
-        catch
-        {
-            // Deserialization errors are handled by the caller; this fallback is only for logging context.
-        }
-
-        return null;
+        return JsonSerializer.Deserialize<TMessage>(body, JsonOptions)!;
     }
 
     private static int GetAttempt(IDictionary<string, object?>? headers)

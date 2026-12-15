@@ -27,9 +27,16 @@ internal sealed class HttpContextPlatformAdminAccessor(IHttpContextAccessor http
 
     public bool IsAuthenticated => Principal?.Identity?.IsAuthenticated ?? false;
 
-    public IReadOnlyCollection<string> PlatformPermissions => Principal?
-                                                                  .FindAll(CpqClaimTypes.PermissionClaim)
-                                                                  .Select(c => c.Value)
-                                                                  .ToArray()
-                                                              ?? [];
+    private string[]? _platformPermissions;
+    private IReadOnlySet<string>? _platformPermissionsSet;
+
+    public IReadOnlyCollection<string> PlatformPermissions =>
+        _platformPermissions ??= Principal?
+                                     .FindAll(CpqClaimTypes.PermissionClaim)
+                                     .Select(c => c.Value)
+                                     .ToArray()
+                                 ?? [];
+
+    public IReadOnlySet<string> PlatformPermissionsSet =>
+        _platformPermissionsSet ??= PlatformPermissions.ToHashSet();
 }

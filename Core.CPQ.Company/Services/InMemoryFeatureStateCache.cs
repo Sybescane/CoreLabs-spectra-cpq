@@ -13,7 +13,7 @@ internal sealed class InMemoryFeatureStateCache(IMemoryCache cache) : IFeatureSt
         Func<CancellationToken, Task<IEnumerable<string>>> factory,
         CancellationToken ct = default)
     {
-        var key = BuildKey(companyId);
+        var key = new FeatureCacheKey(companyId);
         if (cache.TryGetValue<IReadOnlySet<string>>(key, out var cachedFeatureIds) && cachedFeatureIds is not null)
             return cachedFeatureIds;
 
@@ -33,11 +33,8 @@ internal sealed class InMemoryFeatureStateCache(IMemoryCache cache) : IFeatureSt
 
     public void Invalidate(Guid companyId)
     {
-        cache.Remove(BuildKey(companyId));
+        cache.Remove(new FeatureCacheKey(companyId));
     }
 
-    private static string BuildKey(Guid companyId)
-    {
-        return $"system-features:{companyId:N}";
-    }
+    private readonly record struct FeatureCacheKey(Guid CompanyId);
 }

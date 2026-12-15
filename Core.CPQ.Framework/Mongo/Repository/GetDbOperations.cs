@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Core.CPQ.Framework.Mongo.Contracts;
@@ -114,7 +114,7 @@ public abstract class GetDbOperations<T> : IGetDbOperations<T> where T : MongoBa
     public virtual async Task<int> CountAsync(FilterDefinition<T>? filter = null, CancellationToken cancellationToken = default)
     {
         var count = await _collection.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
-        return int.Parse(count.ToString());
+        return (int)count;
     }
 
     public virtual async IAsyncEnumerable<T> GetLazyAsync(

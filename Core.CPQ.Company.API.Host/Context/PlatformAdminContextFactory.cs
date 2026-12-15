@@ -21,7 +21,7 @@ internal sealed class PlatformAdminContextFactory(
             accountId,
             currentPlatformAdmin.Fio,
             true,
-            currentPlatformAdmin.PlatformPermissions.ToHashSet(),
+            currentPlatformAdmin.PlatformPermissionsSet,
             null,
             currentPlatformAdmin.Email);
     }

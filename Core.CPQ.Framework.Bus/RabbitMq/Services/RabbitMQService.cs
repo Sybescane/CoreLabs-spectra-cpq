@@ -119,7 +119,7 @@ internal sealed class RabbitMQService : IRabbitMQService, IAsyncDisposable
     }
 
     private static byte[] Serialize<T>(T message)
-        => Encoding.UTF8.GetBytes(JsonSerializer.Serialize(message));
+        => JsonSerializer.SerializeToUtf8Bytes(message);
 
     public async ValueTask DisposeAsync()
     {

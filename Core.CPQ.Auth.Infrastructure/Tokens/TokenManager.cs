@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Core.CPQ.Auth.Contract.Config;
@@ -12,6 +12,8 @@ namespace Core.CPQ.Auth.Infrastructure.Tokens;
 public class TokenManager(IOptions<JwtConfiguration> jwtConfiguration) : ITokenManager
 {
     private readonly JwtConfiguration _jwtConfiguration = jwtConfiguration.Value;
+    private readonly SymmetricSecurityKey _securityKey = new(Encoding.ASCII.GetBytes(jwtConfiguration.Value.Key));
+    private readonly JwtSecurityTokenHandler _tokenHandler = new();
 
     /// <summary>
     /// Метод проверки refresh токена
@@ -22,15 +24,12 @@ public class TokenManager(IOptions<JwtConfiguration> jwtConfiguration) : ITokenM
         string refreshToken,
         TokenAudience audience = TokenAudience.Customer)
     {
-        var tokenHandler = new JwtSecurityTokenHandler();
-        var key = Encoding.ASCII.GetBytes(_jwtConfiguration.Key);
-
         try
         {
-            var validRes = await tokenHandler.ValidateTokenAsync(refreshToken, new TokenValidationParameters
+            var validRes = await _tokenHandler.ValidateTokenAsync(refreshToken, new TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(key),
+                IssuerSigningKey = _securityKey,
                 ValidateIssuer = true,
                 ValidIssuer = _jwtConfiguration.Issuer,
                 ValidateAudience = true,
@@ -61,9 +60,6 @@ public class TokenManager(IOptions<JwtConfiguration> jwtConfiguration) : ITokenM
         DateTime expiresAt,
         TokenAudience audience = TokenAudience.Customer)
     {
-        var tokenHandler = new JwtSecurityTokenHandler();
-        var keyBytes = Encoding.ASCII.GetBytes(_jwtConfiguration.Key);
-
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
@@ -71,12 +67,12 @@ public class TokenManager(IOptions<JwtConfiguration> jwtConfiguration) : ITokenM
             Issuer = _jwtConfiguration.Issuer,
             Audience = GetAudience(audience),
             SigningCredentials = new SigningCredentials(
-                new SymmetricSecurityKey(keyBytes),
+                _securityKey,
                 SecurityAlgorithms.HmacSha256Signature)
         };
 
-        var token = tokenHandler.CreateToken(tokenDescriptor);
-        return tokenHandler.WriteToken(token);
+        var token = _tokenHandler.CreateToken(tokenDescriptor);
+        return _tokenHandler.WriteToken(token);
     }
 
     private string GetAudience(TokenAudience audience)

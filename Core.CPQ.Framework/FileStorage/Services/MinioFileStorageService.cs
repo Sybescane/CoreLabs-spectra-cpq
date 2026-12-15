@@ -65,7 +65,14 @@ public class MinioFileStorageService(
 
         try
         {
-            var memoryStream = new MemoryStream();
+            var statArgs = new StatObjectArgs()
+                .WithBucket(bucketName)
+                .WithObject(objectName);
+            var stat = await minioClient.StatObjectAsync(statArgs, cancellationToken);
+
+            // Minio отдаёт данные только внутри callback, поэтому файл всё равно буферизуется;
+            // для полного решения нужен Microsoft.IO.RecyclableMemoryStream.
+            var memoryStream = new MemoryStream((int)Math.Min(stat.Size, int.MaxValue));
 
             var getObjectArgs = new GetObjectArgs()
                 .WithBucket(bucketName)

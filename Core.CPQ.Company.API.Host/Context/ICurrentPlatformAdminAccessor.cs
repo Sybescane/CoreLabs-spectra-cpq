@@ -8,4 +8,5 @@ public interface ICurrentPlatformAdminAccessor
     bool IsPlatformAdmin { get; }
     bool IsAuthenticated { get; }
     IReadOnlyCollection<string> PlatformPermissions { get; }
+    IReadOnlySet<string> PlatformPermissionsSet { get; }
 }

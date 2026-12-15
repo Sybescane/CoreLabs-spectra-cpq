@@ -1,3 +1,4 @@
+using System.Buffers.Text;
 using System.Security.Cryptography;
 using Core.CPQ.Auth.Contract.Dto.PasswordResets;
 using Core.CPQ.Auth.Contract.Services;
@@ -111,9 +112,6 @@ internal class PasswordResetService(
     private static string GenerateSecureToken(int length = 32)
     {
         var bytes = RandomNumberGenerator.GetBytes(length);
-        return Convert.ToBase64String(bytes)
-            .Replace('+', '-')
-            .Replace('/', '_')
-            .TrimEnd('=');
+        return Base64Url.EncodeToString(bytes);
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Core.CPQ.Auth.Contract.Claims;
 using Core.CPQ.Framework.Auth.Abstractions;
 using Microsoft.AspNetCore.Http;
@@ -11,6 +11,7 @@ namespace Core.CPQ.Framework.Auth.Services;
 public sealed class HttpContextUserAccessor(IHttpContextAccessor http) : ICurrentUserAccessor
 {
     private ClaimsPrincipal? Principal => http.HttpContext?.User;
+    private IReadOnlyCollection<string>? _permissions;
 
     public Guid? AccountId
     {
@@ -48,9 +49,9 @@ public sealed class HttpContextUserAccessor(IHttpContextAccessor http) : ICurren
     public string? Role => Principal?.FindFirst(CpqClaimTypes.RoleClaim)?.Value;
     public bool IsAuthenticated => Principal?.Identity?.IsAuthenticated ?? false;
 
-    public IReadOnlyCollection<string> Permissions => Principal?
-                                                          .FindAll(CpqClaimTypes.PermissionClaim)
-                                                          .Select(c => c.Value)
-                                                          .ToArray()
-                                                      ?? [];
+    public IReadOnlyCollection<string> Permissions => _permissions ??= Principal?
+                                                                          .FindAll(CpqClaimTypes.PermissionClaim)
+                                                                          .Select(c => c.Value)
+                                                                          .ToArray()
+                                                                      ?? [];
 }
